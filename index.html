@@ -84,6 +84,9 @@ function hits(q){
   if(/(cloud|cirrus|cumulus|stratus|cumulonimbus)/.test(q) && /(forecast|live weather|storm prediction)/.test(q)) return [];
   if(/(lashing|square|diagonal|shear|round)/.test(q) && /(load rating|load ratings|engineered rigging|certification|certified)/.test(q)) return [];
   if(/(seed|viability|storage)/.test(q) && /(planting|plant|growing|grow|germination|germinate)/.test(q)) return [];
+  // A recognized new family wins as one destination; do not leak broad OR matches.
+  var target=/(cloud|cirrus|cumulus|stratus|cumulonimbus)/.test(q)?"Cloud":/\blashing\b/.test(q)?"Lashing":/\bseed\b/.test(q)?"Seed":null;
+  if(target) return D.filter(function(x){return x.n===target;});
   var words=q.split(/\s+/);
   return D.filter(function(x){
     var hay=(x.n+" "+x.w+" "+x.k).toLowerCase();
