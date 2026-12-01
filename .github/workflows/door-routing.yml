@@ -1,0 +1,21 @@
+name: TRU Door bounded routing tests
+
+on:
+  push:
+    branches:
+      - implementation/cloud-lashing-seed-bounded-routes-2026-12-01
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/door-routing.test.js
