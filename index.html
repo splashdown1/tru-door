@@ -65,6 +65,10 @@ var D=[
 {n:"Fleet",w:"A ship, a fleet, a harbor. Not bots.",k:"fleet ship harbor name bot",p:"https://splashdown1.github.io/tru-fleet/",u:"https://github.com/splashdown1/tru-fleet"},
 {n:"Carrington",w:"1 September 1859. Flare, storm, telegraph. No modern toll.",k:"carrington flare solar telegraph 1859",p:"https://splashdown1.github.io/tru-carrington/",u:"https://github.com/splashdown1/tru-carrington"},
 {n:"Astro",w:"AU, light-year, seasons, eclipse geometry. No date.",k:"astro astronomy eclipse season light-year",p:"https://splashdown1.github.io/tru-astro/",u:"https://github.com/splashdown1/tru-astro"}
+,
+{n:"Cloud",w:"Observational cloud classification only. No forecast.",k:"cloud clouds cloud type cloud classification cirrus cumulus stratus cumulonimbus",p:"https://splashdown1.github.io/tru-cloud/",u:"https://github.com/splashdown1/tru-cloud"},
+{n:"Lashing",w:"Square, diagonal, shear, and round lashings. No load ratings or rigging certification.",k:"lashing lashings square lashing diagonal lashing shear lashing round lashing square diagonal shear round",p:"https://splashdown1.github.io/tru-lashing/",u:"https://github.com/splashdown1/tru-lashing"},
+{n:"Seed",w:"Seed storage and viability rules only. No planting or growing advice.",k:"seed seeds seed storage seed viability seed lifespan storage conditions",p:"https://splashdown1.github.io/tru-seed/",u:"https://github.com/splashdown1/tru-seed"}
 ];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&","<":"<",">":">"}[c];});}
 function card(x){
@@ -76,6 +80,10 @@ function gap(){
 function hits(q){
   q=(q||"").trim().toLowerCase();
   if(!q) return D;
+  // Explicit scope exclusions take priority over positive keyword matches.
+  if(/(cloud|cirrus|cumulus|stratus|cumulonimbus)/.test(q) && /(forecast|live weather|storm prediction)/.test(q)) return [];
+  if(/(lashing|square|diagonal|shear|round)/.test(q) && /(load rating|load ratings|engineered rigging|certification|certified)/.test(q)) return [];
+  if(/(seed|viability|storage)/.test(q) && /(planting|plant|growing|grow|germination|germinate)/.test(q)) return [];
   var words=q.split(/\s+/);
   return D.filter(function(x){
     var hay=(x.n+" "+x.w+" "+x.k).toLowerCase();
