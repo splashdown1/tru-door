@@ -19,3 +19,8 @@ jobs:
         with:
           node-version: 22
       - run: node tests/door-routing.test.js
+
+      - name: Verify implementation SHA-256 values
+        run: |
+          printf '%s  %s\n' 'e7cd28461bed4cfd68ffc5d5a431e76a66e5080f3b55c8a9c782e7004ff83cba' 'index.html' | sha256sum -c -
+          printf '%s  %s\n' 'fb88b644cd657e7de29e57a410aef3ed7f2ebe39292f2fb952191a69e09d07de' 'tests/door-routing.test.js' | sha256sum -c -
