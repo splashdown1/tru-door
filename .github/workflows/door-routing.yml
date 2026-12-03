@@ -3,9 +3,11 @@ name: TRU Door bounded routing tests
 on:
   push:
     branches:
+      - main
       - implementation/cloud-lashing-seed-bounded-routes-2026-12-01
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
