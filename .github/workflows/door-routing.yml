@@ -1,0 +1,25 @@
+name: TRU Door bounded routing tests
+
+on:
+  push:
+    branches:
+      - implementation/cloud-lashing-seed-bounded-routes-2026-12-01
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/door-routing.test.js
+      - name: Verify implementation SHA-256 values
+        run: |
+          printf '%s  %s\n' '063ca9352b98beeb93436973ec30f71ad1d0b12d3d00a5f6308799d194d3b640' 'index.html' | sha256sum -c -
+          printf '%s  %s\n' 'd1f3a17b1badb74f23238f2dd03646b3f65e347ec55ac93903cbd536f8450991' 'tests/door-routing.test.js' | sha256sum -c -
