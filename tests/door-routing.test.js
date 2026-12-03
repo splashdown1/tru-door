@@ -28,7 +28,7 @@ only("diagonal lashing", "Lashing");
 only("seed viability", "Seed");
 only("seed storage conditions", "Seed");
 
-for (const query of [
+const gapQueries = [
   "cloud forecast",
   "cumulonimbus storm prediction",
   "lashing load rating",
@@ -39,10 +39,14 @@ for (const query of [
   "seed guaranteed germination",
   "seed germination",
   "unpacked subject"
-]) {
+];
+for (const query of gapQueries) {
   assert.deepEqual(names(query), [], query + " must remain GAP");
+  context.show(query);
+  assert.match(elements.get("out").innerHTML, /Not packed/, query + " must render Not packed");
 }
 
-assert.ok(elements.get("out").innerHTML.includes("Not packed") === false,
-  "initial empty query still shows the existing directory, not a GAP");
-console.log("PASS: 6 positive routes, 10 excluded/unknown GAP cases, empty-query behavior");
+context.show("");
+assert.equal(elements.get("out").innerHTML.includes("Not packed"), false,
+  "initial empty query shows the directory, not a GAP");
+console.log("PASS: 6 positive routes, 10 excluded/unknown GAP routes render Not packed, empty-query directory behavior");
